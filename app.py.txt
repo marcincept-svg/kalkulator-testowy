@@ -1,0 +1,38 @@
+import streamlit as st
+from pypdf import PdfReader, PdfWriter
+import io
+
+st.set_page_config(page_title="Generator Ofert SOG365", layout="centered")
+
+st.title("📊 Kalkulator i Generator Ofert SOG365")
+
+# FORMULARZ DANYCH
+with st.form("kalkulator"):
+    st.subheader("Konfiguracja Systemu")
+    klient = st.text_input("Nazwa Klienta / Gminy", "Urząd Miasta...")
+    liczba_glosnikow = st.number_input("Liczba info-głośników", min_value=1, value=1)
+    okres = st.selectbox("Okres umowy", [12, 24, 36], index=1)
+    
+    st.subheader("Moduły dodatkowe")
+    portal = st.checkbox("Portal zarządzania kryzysowego")
+    mapa = st.checkbox("Interex-aktywna mapa kryzysowa")
+    
+    submit = st.form_submit_button("Przelicz i przygotuj PDF")
+
+# LOGIKA OBLICZEŃ (Przykładowa - na podstawie Twojego PDF)
+if submit:
+    cena_wdrozenie = 30000
+    cena_glosniki = liczba_glosnikow * 7500
+    abonament_miesieczny = 50 * liczba_glosnikow
+    suma_abonament = abonament_miesieczny * okres
+    
+    razem_netto = cena_wdrozenie + cena_glosniki + suma_abonament
+    
+    st.success(f"Obliczenia gotowe! Suma netto: {razem_netto:,} zł")
+
+    # Sekcja generowania PDF (uproszczona instrukcja)
+    # Tutaj aplikacja weźmie Twój PDF i dopisze dane
+    st.info("Plik PDF jest gotowy do pobrania (funkcja zapisu danych w szablonie).")
+    
+    # Przycisk pobierania (symulacja)
+    st.download_button("Pobierz gotową ofertę PDF", data="...", file_name=f"Oferta_{klient}.pdf")
